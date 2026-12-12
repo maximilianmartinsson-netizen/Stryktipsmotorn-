@@ -1,0 +1,27 @@
+name: Send weekly Telegram link
+
+on:
+  schedule:
+    # 14:00 UTC = 15:00 in winter; 13:00 UTC = 15:00 in summer.
+    - cron: '0 13 * * 6'
+    - cron: '0 14 * * 6'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send only at 15:00 Stockholm time
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PUBLIC_URL: ${{ secrets.PUBLIC_URL }}
+        run: node scripts/send-telegram.mjs
+
