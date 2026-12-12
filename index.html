@@ -17,7 +17,7 @@
 </main>
 <script>
 const KEY='stryktipsmotorn-v1', SIGNS=['1','X','2'];
-const defaults=[['1','X'],['1'],['1','X'],['1'],['X','2'],['1'],['1','2'],['1'],['1','X'],['2'],['1','2'],['1'],['1','X']];
+const defaults=[['1','X'],['1'],['1','X'],['1'],['X','2'],['1'],['1','2'],['1'],['1','X'],['2'],['1','2'],['1','X'],['1','X']];
 const blank=()=>defaults.map((p,i)=>({home:'Match '+(i+1)+' - hemma',away:'Match '+(i+1)+' - borta',picks:p,note:''}));
 let state=JSON.parse(localStorage.getItem(KEY)||'null')||blank();
 function rows(){return state.reduce((n,m)=>n*m.picks.length,1)}
