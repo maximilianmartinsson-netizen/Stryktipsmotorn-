@@ -1,0 +1,20 @@
+{
+  "title": "Veckans Stryktips - ej publicerad �nnu",
+  "published_at": null,
+  "matches": [
+    {"home":"Match 1 - hemma","away":"Match 1 - borta","picks":["1","X"],"note":""},
+    {"home":"Match 2 - hemma","away":"Match 2 - borta","picks":["1"],"note":""},
+    {"home":"Match 3 - hemma","away":"Match 3 - borta","picks":["1","X"],"note":""},
+    {"home":"Match 4 - hemma","away":"Match 4 - borta","picks":["1"],"note":""},
+    {"home":"Match 5 - hemma","away":"Match 5 - borta","picks":["X","2"],"note":""},
+    {"home":"Match 6 - hemma","away":"Match 6 - borta","picks":["1"],"note":""},
+    {"home":"Match 7 - hemma","away":"Match 7 - borta","picks":["1","2"],"note":""},
+    {"home":"Match 8 - hemma","away":"Match 8 - borta","picks":["1"],"note":""},
+    {"home":"Match 9 - hemma","away":"Match 9 - borta","picks":["1","X"],"note":""},
+    {"home":"Match 10 - hemma","away":"Match 10 - borta","picks":["2"],"note":""},
+    {"home":"Match 11 - hemma","away":"Match 11 - borta","picks":["1","2"],"note":""},
+    {"home":"Match 12 - hemma","away":"Match 12 - borta","picks":["1"],"note":""},
+    {"home":"Match 13 - hemma","away":"Match 13 - borta","picks":["1","X"],"note":""}
+  ]
+}
+
