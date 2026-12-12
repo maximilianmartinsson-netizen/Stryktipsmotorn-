@@ -13,7 +13,7 @@
     {"home":"Match 9 - hemma","away":"Match 9 - borta","picks":["1","X"],"note":""},
     {"home":"Match 10 - hemma","away":"Match 10 - borta","picks":["2"],"note":""},
     {"home":"Match 11 - hemma","away":"Match 11 - borta","picks":["1","2"],"note":""},
-    {"home":"Match 12 - hemma","away":"Match 12 - borta","picks":["1"],"note":""},
+    {"home":"Match 12 - hemma","away":"Match 12 - borta","picks":["1","X"],"note":""},
     {"home":"Match 13 - hemma","away":"Match 13 - borta","picks":["1","X"],"note":""}
   ]
 }
