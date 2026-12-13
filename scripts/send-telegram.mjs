@@ -8,7 +8,7 @@ const stockholm = new Intl.DateTimeFormat('en-GB', {
 const part = type => stockholm.find(x => x.type === type)?.value;
 
 // Workflow wakes both 15:00 CET and 15:00 CEST candidates; only the real Swedish 15:00 sends.
-if (part('weekday') !== 'Sat' || part('hour') !== '15') {
+if (process.env.GITHUB_EVENT_NAME !== 'workflow_dispatch' && (part('weekday') !== 'Sat' || part('hour') !== '15')) {
   console.log('Not 15:00 Saturday in Stockholm - no message sent.');
   process.exit(0);
 }
