@@ -35,7 +35,7 @@ const response = await fetch('https://api.openai.com/v1/responses', {
   method: 'POST',
   headers: { authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
   body: JSON.stringify({
-    model: process.env.OPENAI_MODEL || 'gpt-5-mini',
+    model: process.env.OPENAI_MODEL || 'gpt-6.1-sol',
     tools: [{ type: 'web_search' }],
     instructions,
     input: `Datum/tid nu: ${new Date().toISOString()}. ${existingFixtures ? `Kontrollera att denna befintliga kupong fortfarande st�mmer, och korrigera den annars:\n${existingFixtures}` : 'Det finns �nnu ingen riktig kupong i filen. H�mta sj�lv den �ppna kommande Stryktipset-kupongen fr�n Svenska Spel.'}\n\nReturnera bara JSON enligt schemat.`,
