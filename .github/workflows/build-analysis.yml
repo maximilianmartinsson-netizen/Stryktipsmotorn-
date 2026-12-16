@@ -1,13 +1,6 @@
 name: Build weekly analysis
 
 on:
-  schedule:
-    - cron: '0 10 * * 2' # Tuesday: the coupon is normally open.
-    - cron: '0 10 * * 4' # Thursday: squad and local-news pass.
-    - cron: '0 10 * * 5' # Friday: value and expert cross-check.
-    - cron: '0 11 * * 6' # Saturday: 13:00 Stockholm in summer.
-    - cron: '0 12 * * 6' # Saturday: 13:00 winter / 14:00 summer.
-    - cron: '0 13 * * 6' # Saturday: 14:00 winter.
   workflow_dispatch:
 
 permissions:
