@@ -5,12 +5,9 @@ if (!apiKey) throw new Error('Missing OPENAI_API_KEY. The analysis run is stoppe
 
 const file = 'data/current.json';
 const round = JSON.parse(await readFile(file, 'utf8'));
-if (!Array.isArray(round.matches) || round.matches.length !== 13) throw new Error('data/current.json must contain exactly 13 matches.');
-if (round.matches.some(match => !match.home || !match.away || /Match \\d+ -/i.test(`${match.home} ${match.away}`))) {
-  throw new Error('Replace the placeholder teams in data/current.json before building the analysis.');
-}
-
-const fixtures = round.matches.map((match, index) => `${index + 1}. ${match.home} - ${match.away}`).join('\n');
+const existingFixtures = Array.isArray(round.matches) && round.matches.length === 13 && !round.matches.some(match => /Match \\d+ -/i.test(`${match.home} ${match.away}`))
+  ? round.matches.map((match, index) => `${index + 1}. ${match.home} - ${match.away}`).join('\n')
+  : null;
 const schema = {
   type: 'object', additionalProperties: false,
   required: ['title', 'published_at', 'matches'],
@@ -32,7 +29,7 @@ const schema = {
   }
 };
 
-const instructions = `Du �r Stryktipsmotorns researchredakt�r. Analysera endast de 13 givna fotbollsmatcherna. S�k p� webben och prioritera: Svenska Spel f�r kupong/streck, officiella klubb- och ligakanaler, seri�s lokal press och etablerade matchdata. Kontrollera form �ver 1/3/5 matcher, hemma/borta, tabell/motivation, skador/avst�ngningar, m�jliga elvor/rotation, vila/resor, odds/streck, v�der/plan n�r relevant och inb�rdes m�ten endast n�r de �r j�mf�rbara. L�s �ven experter sist och anv�nd dem enbart som motkontroll. Hitta aldrig p� uppgifter fr�n tr�ning bakom st�ngda d�rrar eller privata k�llor. Om en uppgift inte g�r att verifiera, skriv att den �r os�ker eller utel�mna den. V�lj tecken f�r v�rde och sannolikhet, men bygg inte ett system �ver 256 rader. Skriv svenska, konkret och l�ttl�st. I varje note ska du ange korta k�llnamn och tydlig analys.`;
+const instructions = `Du �r Stryktipsmotorns researchredakt�r. B�rja med att hitta den kommande �ppna Stryktipset-kupongen hos Svenska Spel och fastst�ll exakt 13 matcher. Analysera endast den kupongen. S�k p� webben och prioritera: Svenska Spel f�r kupong/streck, officiella klubb- och ligakanaler, seri�s lokal press och etablerade matchdata. Kontrollera form �ver 1/3/5 matcher, hemma/borta, tabell/motivation, skador/avst�ngningar, m�jliga elvor/rotation, vila/resor, odds/streck, v�der/plan n�r relevant och inb�rdes m�ten endast n�r de �r j�mf�rbara. L�s �ven experter sist och anv�nd dem enbart som motkontroll. Hitta aldrig p� uppgifter fr�n tr�ning bakom st�ngda d�rrar eller privata k�llor. Om en uppgift inte g�r att verifiera, skriv att den �r os�ker eller utel�mna den. V�lj tecken f�r v�rde och sannolikhet, men bygg inte ett system �ver 256 rader. Skriv svenska, konkret och l�ttl�st. I varje note ska du ange korta k�llnamn och tydlig analys.`;
 
 const response = await fetch('https://api.openai.com/v1/responses', {
   method: 'POST',
@@ -41,7 +38,7 @@ const response = await fetch('https://api.openai.com/v1/responses', {
     model: process.env.OPENAI_MODEL || 'gpt-5-mini',
     tools: [{ type: 'web_search' }],
     instructions,
-    input: `Bygg l�rdagens analys f�r dessa matcher:\n${fixtures}\n\nDatum/tid nu: ${new Date().toISOString()}. Returnera bara JSON enligt schemat.`,
+    input: `Datum/tid nu: ${new Date().toISOString()}. ${existingFixtures ? `Kontrollera att denna befintliga kupong fortfarande st�mmer, och korrigera den annars:\n${existingFixtures}` : 'Det finns �nnu ingen riktig kupong i filen. H�mta sj�lv den �ppna kommande Stryktipset-kupongen fr�n Svenska Spel.'}\n\nReturnera bara JSON enligt schemat.`,
     text: { format: { type: 'json_schema', name: 'stryktips_round', strict: true, schema } }
   })
 });
