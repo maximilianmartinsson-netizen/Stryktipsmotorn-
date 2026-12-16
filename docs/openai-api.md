@@ -6,7 +6,7 @@ Telegram-token och OpenAI API-nyckel �r tv� olika saker. Telegram-token skic
 2. I GitHub: **Settings -> Secrets and variables -> Actions -> New repository secret**.
 3. Namn: `OPENAI_API_KEY`. V�rde: hela API-nyckeln. Spara den som en secret, aldrig i en fil eller i chatten.
 4. Valfritt: skapa repository variable `OPENAI_MODEL` om du vill v�lja annan modell. Annars anv�nds `gpt-5-mini`.
-5. �ppna **Actions -> Build weekly analysis -> Run workflow**. F�rsta manuella k�rningen anv�nder den riktiga kupongen f�rst n�r lagen i `data/current.json` �r inlagda.
+5. �ppna **Actions -> Build weekly analysis -> Run workflow**. Motorn h�mtar d� den �ppna kommande Stryktipset-kupongen fr�n Svenska Spel, g�r research och skriver de 13 matcherna till `data/current.json`.
 
 Varje k�rning anv�nder OpenAI Responses API med webbs�kning. Det kan d�rf�r medf�ra API-kostnad. Den m�ste ha en separat API-billing/budget; ChatGPT Plus �r inte samma sak som API-krediter.
 
