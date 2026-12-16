@@ -1,0 +1,44 @@
+name: Build weekly analysis
+
+on:
+  schedule:
+    - cron: '0 10 * * 2' # Tuesday: the coupon is normally open.
+    - cron: '0 10 * * 4' # Thursday: squad and local-news pass.
+    - cron: '0 10 * * 5' # Friday: value and expert cross-check.
+    - cron: '0 11 * * 6' # Saturday: 13:00 Stockholm in summer.
+    - cron: '0 12 * * 6' # Saturday: 13:00 winter / 14:00 summer.
+    - cron: '0 13 * * 6' # Saturday: 14:00 winter.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Swedish research window
+        id: gate
+        run: node scripts/is-analysis-window.mjs >> "$GITHUB_OUTPUT"
+      - name: Build research-backed analysis
+        if: steps.gate.outputs.ready == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+        run: node scripts/build-analysis.mjs
+      - name: Validate the generated coupon
+        if: steps.gate.outputs.ready == 'true' || github.event_name == 'workflow_dispatch'
+        run: node scripts/validate-analysis.mjs
+      - name: Save refreshed analysis
+        if: steps.gate.outputs.ready == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "stryktipsmotorn[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/current.json
+          git diff --cached --quiet || git commit -m "Refresh weekly Stryktips analysis"
+          git push
+
