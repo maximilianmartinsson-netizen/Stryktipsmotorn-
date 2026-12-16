@@ -1,0 +1,27 @@
+name: Notify when analysis is updated
+
+on:
+  push:
+    branches: [main]
+    paths: [data/current.json]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify the updated analysis
+        run: node scripts/validate-analysis.mjs
+      - name: Send Telegram status
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PUBLIC_URL: ${{ secrets.PUBLIC_URL }}
+        run: node scripts/send-analysis-status.mjs
+
