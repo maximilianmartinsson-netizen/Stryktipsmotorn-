@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify that the weekly analysis is ready
+        run: node scripts/validate-analysis.mjs
       - name: Send only at 15:00 Stockholm time
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
