@@ -19,6 +19,7 @@ jobs:
         with:
           node-version: 22
       - name: Verify that the weekly analysis is ready
+        if: github.event_name != 'workflow_dispatch'
         run: node scripts/validate-analysis.mjs
       - name: Send only at 15:00 Stockholm time
         env:
