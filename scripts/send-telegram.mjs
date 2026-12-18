@@ -1,4 +1,9 @@
-const required = ['TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'PUBLIC_URL'];
+import { readFile } from 'node:fs/promises';
+
+const required = [
+  'TELEGRAM_BOT_TOKEN', 'TELEGRAM_CHAT_ID', 'PUBLIC_URL',
+  'HQ_INGEST_URL', 'HQ_INGEST_TOKEN', 'HQ_TELEGRAM_WEBHOOK_SECRET'
+];
 for (const key of required) if (!process.env[key]) throw new Error(`Missing required secret: ${key}`);
 
 const isDemo = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
@@ -16,84 +21,56 @@ if (!isDemo && (part('weekday') !== 'Sat' || part('hour') !== '15')) {
 const url = new URL(process.env.PUBLIC_URL);
 url.searchParams.set('round', 'current');
 
-const liveText = `⚽ Veckans Stryktips är klart.
-
-256-kronorssystemet och matchanalyserna finns här:`;
-
-const demoText = `🧪 DEMO — så här får du lördagens analys
-
-Fejkade matcher och exempeldata. Inget här är aktuellt spelråd.
-
-Jag väger: form 1/3/5, hemma/borta, tabell & motivation, skador/avstängningar, troliga elvor/rotation, odds & streck, H2H, klubb- och lokalpress, veckans träning/uttalanden, vila/resor, väder/plan och domare.
-
-1. Arsenal–Chelsea | 1X
-Form: 4-1-0 mot 2-2-1 (demo). Hemmafördel.
-Veckan: Exempel — Arsenal har tränat fasta situationer. H2H: ofta tajt.
-→ 1X: stabil grund, men krysset har värde.
-
-2. Liverpool–Newcastle | 1
-Form: stark hemmatrend (demo). Bortalaget har lång resa och kort vila.
-→ 1: tydlig hemmagrund.
-
-3. Man City–Tottenham | 1X
-Trupp: Exempel — osäker nyckelspelare i City. Marknaden är för hårt viktad mot ettan.
-→ 1X: garderar favoriten.
-
-4. Man United–Aston Villa | X2
-Form: Villa bättre över fem matcher (demo). Lokalt: gästerna testar hög press.
-→ X2: bortasidan har värde.
-
-5. Barcelona–Atlético Madrid | 1X
-H2H: ofta taktiska, låga marginaler. Väder/plan neutralt (demo).
-→ 1X: Barcelona hemma, men inte läge att spika.
-
-6. Real Madrid–Sevilla | 1
-Trupp & form: Real har bredare elva och Sevilla saknar fart bakåt (demo).
-→ 1: spikförslag.
-
-7. Bayern München–Dortmund | 1X
-Derbyeffekt och historiskt jämna perioder. Strecken drar upp ettan för mycket.
-→ 1X: klassisk värdegardering.
-
-8. Juventus–Napoli | X2
-Napoli har bättre bortasiffror i exemplet och färre frågetecken i elvan.
-→ X2: gå emot hemmastrecket.
-
-9. Inter–Milan | 1X
-Derby: H2H väger lättare än aktuell truppform. Marknaden pekar mot jämnt.
-→ 1X: Inter som grund, krysset med.
-
-10. PSG–Marseille | 1
-Motivation, bredd och hemmaplan talar samma väg (demo).
-→ 1: spikförslag.
-
-11. Benfica–Porto | 1X
-Lokala rapporter: Benfica har tränat avslut och Porto prioriterar defensiv struktur (demo).
-→ 1X: tajt toppmöte.
-
-12. Ajax–Feyenoord | X2
-Formkurvan och presspelet lutar åt Feyenoord i exemplet.
-→ X2: bortavärde.
-
-13. Celtic–Rangers | 1X
-Derby, hög intensitet och osäker startelva gör krysset relevant.
-→ 1X: hemmafördel med skydd.
-
-🎯 DEMOSYSTEM: spikar 2, 6 och 10. Övriga väljs efter värde och byggs till 256 kr.`;
-
-const text = isDemo ? demoText : liveText;
-const buttonText = isDemo ? 'Öppna demo-kupongen' : 'Öppna veckans kupong';
-const response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+const hook = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/setWebhook`, {
   method: 'POST',
-  headers: {'content-type': 'application/json'},
+  headers: { 'content-type': 'application/json' },
   body: JSON.stringify({
-    chat_id: process.env.TELEGRAM_CHAT_ID,
-    text,
-    reply_markup: {inline_keyboard: [[{text: buttonText, url: url.toString()}]]}
+    url: 'https://hq.78.109.16.24.nip.io/api/telegram/webhook',
+    secret_token: process.env.HQ_TELEGRAM_WEBHOOK_SECRET,
+    allowed_updates: ['callback_query']
   })
 });
-const result = await response.json();
-if (!response.ok || !result.ok) {
-  throw new Error(`Telegram rejected message: ${response.status} ${result.description ?? JSON.stringify(result)}`);
+const hookResult = await hook.json();
+if (!hook.ok || !hookResult.ok) throw new Error(`Could not configure Telegram buttons: ${hookResult.description ?? hook.status}`);
+
+let text;
+let keyboard;
+if (isDemo) {
+  text = '🧪 DEMO — Stryktipsmotorns vanliga veckolänk. Inga pengar eller HQ-rader bokförs från demokörningar.';
+  keyboard = [[{ text: 'Öppna demo-kupongen', url: url.toString() }]];
+} else {
+  const round = JSON.parse(await readFile('data/current.json', 'utf8'));
+  if (!Array.isArray(round.matches) || round.matches.length !== 13) throw new Error('Current round is missing 13 matches.');
+  const rows = round.matches.reduce((total, match) => total * (Array.isArray(match.picks) ? match.picks.length : 0), 1);
+  if (!Number.isFinite(rows) || rows < 1 || rows > 256) throw new Error('Invalid system cost.');
+  const date = String(round.published_at || now.toISOString()).slice(0, 10);
+  const id = `stryket-${date}`;
+  const title = String(round.title || `Stryktipset ${date}`).slice(0, 160);
+  const coupon = round.matches.map((match, index) => `${index + 1}. ${match.home}–${match.away}: ${match.picks.join('')}`).join('\n');
+  const hq = await fetch(process.env.HQ_INGEST_URL, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${process.env.HQ_INGEST_TOKEN}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ type: 'bet', id, project: 'stryket', title, stake: rows, coupon, occurredAt: round.published_at || now.toISOString() })
+  });
+  const hqResult = await hq.json().catch(() => ({}));
+  if (!hq.ok || !hqResult.ok) throw new Error(`HQ rejected coupon: ${hqResult.error ?? hq.status}`);
+
+  text = `⚽ Veckans Stryktips är klart.\n\n${rows}-kronorssystemet och matchanalyserna finns här:\n\nNär du lämnat in: tryck ✅ Lagd. Då bokför MAX HQ insatsen automatiskt.`;
+  keyboard = [
+    [{ text: 'Öppna veckans kupong', url: url.toString() }],
+    [
+      { text: '✅ Lagd', callback_data: `hqbet:${id}:placed` },
+      { text: '🧪 Test', callback_data: `hqbet:${id}:test` },
+      { text: '❌ Skippad', callback_data: `hqbet:${id}:skipped` }
+    ]
+  ];
 }
-console.log(isDemo ? 'Telegram demo sent.' : 'Telegram link sent.');
+
+const response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, text, reply_markup: { inline_keyboard: keyboard } })
+});
+const result = await response.json();
+if (!response.ok || !result.ok) throw new Error(`Telegram rejected message: ${response.status} ${result.description ?? JSON.stringify(result)}`);
+console.log(isDemo ? 'Telegram demo sent.' : 'Telegram HQ coupon card sent.');
