@@ -33,38 +33,45 @@ const hook = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT
 const hookResult = await hook.json();
 if (!hook.ok || !hookResult.ok) throw new Error(`Could not configure Telegram buttons: ${hookResult.description ?? hook.status}`);
 
-let text;
-let keyboard;
+let id;
+let title;
+let stake;
+let coupon;
 if (isDemo) {
-  text = '🧪 DEMO — Stryktipsmotorns vanliga veckolänk. Inga pengar eller HQ-rader bokförs från demokörningar.';
-  keyboard = [[{ text: 'Öppna demo-kupongen', url: url.toString() }]];
+  id = `stryket-tekniskt-test-${Date.now()}`;
+  title = 'Stryktipsmotorn – tekniskt HQ-test';
+  stake = 1;
+  coupon = 'Tekniskt test. Tryck Skippad: ingen krona bokförs.';
 } else {
   const round = JSON.parse(await readFile('data/current.json', 'utf8'));
   if (!Array.isArray(round.matches) || round.matches.length !== 13) throw new Error('Current round is missing 13 matches.');
-  const rows = round.matches.reduce((total, match) => total * (Array.isArray(match.picks) ? match.picks.length : 0), 1);
-  if (!Number.isFinite(rows) || rows < 1 || rows > 256) throw new Error('Invalid system cost.');
+  stake = round.matches.reduce((total, match) => total * (Array.isArray(match.picks) ? match.picks.length : 0), 1);
+  if (!Number.isFinite(stake) || stake < 1 || stake > 256) throw new Error('Invalid system cost.');
   const date = String(round.published_at || now.toISOString()).slice(0, 10);
-  const id = `stryket-${date}`;
-  const title = String(round.title || `Stryktipset ${date}`).slice(0, 160);
-  const coupon = round.matches.map((match, index) => `${index + 1}. ${match.home}–${match.away}: ${match.picks.join('')}`).join('\n');
-  const hq = await fetch(process.env.HQ_INGEST_URL, {
-    method: 'POST',
-    headers: { authorization: `Bearer ${process.env.HQ_INGEST_TOKEN}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ type: 'bet', id, project: 'stryket', title, stake: rows, coupon, occurredAt: round.published_at || now.toISOString() })
-  });
-  const hqResult = await hq.json().catch(() => ({}));
-  if (!hq.ok || !hqResult.ok) throw new Error(`HQ rejected coupon: ${hqResult.error ?? hq.status}`);
-
-  text = `⚽ Veckans Stryktips är klart.\n\n${rows}-kronorssystemet och matchanalyserna finns här:\n\nNär du lämnat in: tryck ✅ Lagd. Då bokför MAX HQ insatsen automatiskt.`;
-  keyboard = [
-    [{ text: 'Öppna veckans kupong', url: url.toString() }],
-    [
-      { text: '✅ Lagd', callback_data: `hqbet:${id}:placed` },
-      { text: '🧪 Test', callback_data: `hqbet:${id}:test` },
-      { text: '❌ Skippad', callback_data: `hqbet:${id}:skipped` }
-    ]
-  ];
+  id = `stryket-${date}`;
+  title = String(round.title || `Stryktipset ${date}`).slice(0, 160);
+  coupon = round.matches.map((match, index) => `${index + 1}. ${match.home}–${match.away}: ${match.picks.join('')}`).join('\n');
 }
+
+const hq = await fetch(process.env.HQ_INGEST_URL, {
+  method: 'POST',
+  headers: { authorization: `Bearer ${process.env.HQ_INGEST_TOKEN}`, 'content-type': 'application/json' },
+  body: JSON.stringify({ type: 'bet', id, project: 'stryket', title, stake, coupon, occurredAt: now.toISOString() })
+});
+const hqResult = await hq.json().catch(() => ({}));
+if (!hq.ok || !hqResult.ok) throw new Error(`HQ rejected coupon: ${hqResult.error ?? hq.status}`);
+
+const text = isDemo
+  ? '🧪 Stryktipsmotorn – tekniskt HQ-test. Tryck ❌ Skippad. Då bokförs inga pengar alls.'
+  : `⚽ Veckans Stryktips är klart.\n\n${stake}-kronorssystemet och matchanalyserna finns här:\n\nNär du lämnat in: tryck ✅ Lagd. Då bokför MAX HQ insatsen automatiskt.`;
+const keyboard = [
+  [{ text: isDemo ? 'Öppna demo-kupongen' : 'Öppna veckans kupong', url: url.toString() }],
+  [
+    { text: '✅ Lagd', callback_data: `hqbet:${id}:placed` },
+    { text: '🧪 Test', callback_data: `hqbet:${id}:test` },
+    { text: '❌ Skippad', callback_data: `hqbet:${id}:skipped` }
+  ]
+];
 
 const response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
   method: 'POST',
@@ -73,4 +80,4 @@ const response = await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM
 });
 const result = await response.json();
 if (!response.ok || !result.ok) throw new Error(`Telegram rejected message: ${response.status} ${result.description ?? JSON.stringify(result)}`);
-console.log(isDemo ? 'Telegram demo sent.' : 'Telegram HQ coupon card sent.');
+console.log(isDemo ? 'Telegram HQ test card sent.' : 'Telegram HQ coupon card sent.');
