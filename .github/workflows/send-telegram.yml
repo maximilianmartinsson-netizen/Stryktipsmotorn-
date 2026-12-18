@@ -21,10 +21,12 @@ jobs:
       - name: Verify that the weekly analysis is ready
         if: github.event_name != 'workflow_dispatch'
         run: node scripts/validate-analysis.mjs
-      - name: Send only at 15:00 Stockholm time
+      - name: Send coupon and MAX HQ confirmation buttons
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PUBLIC_URL: ${{ secrets.PUBLIC_URL }}
+          HQ_INGEST_URL: ${{ secrets.HQ_INGEST_URL }}
+          HQ_INGEST_TOKEN: ${{ secrets.HQ_INGEST_TOKEN }}
+          HQ_TELEGRAM_WEBHOOK_SECRET: ${{ secrets.HQ_TELEGRAM_WEBHOOK_SECRET }}
         run: node scripts/send-telegram.mjs
-
