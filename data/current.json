@@ -1,20 +1,543 @@
 {
-  "title": "Veckans Stryktips - ej publicerad �nnu",
-  "published_at": null,
+  "title": "Stryktipset – veckogenomgång 19 december 2026",
+  "published_at": "2026-12-18T18:04:57+01:00",
+  "status": "analys klar – inget spel lämnat",
+  "round": {
+    "date": "2026-12-19",
+    "week": 51,
+    "deadline": "15:59 svensk tid",
+    "source": "Svenska Spel, omgång 4984"
+  },
+  "methodology": "Verifierbara klubb-, liga- och pressuppgifter t.o.m. fredag kväll vägs högre än experturval. Streck/odds är ögonblicksbild och kan ändras före spelstopp. Form visas som 1/3/5 (senaste först).",
+  "system": {
+    "type": "Reducerat matematiskt system",
+    "rows": 256,
+    "cost_sek": 256,
+    "picks": "X2,1,1X,1,1X,X2,1,2,1X,1X,X2,2,X2",
+    "note": "Åtta halvgarderingar; 2^8 = 256 rader. Inget spel är lämnat."
+  },
+  "sources": [
+    {
+      "name": "Svenska Spel",
+      "url": "https://spela.svenskaspel.se/stryktipset/speltips",
+      "use": "Officiell kupong, odds och streck"
+    },
+    {
+      "name": "EFL",
+      "url": "https://www.efl.com/news/2026/december/18/sky-bet-championship--pre-match-stat-pack/",
+      "use": "Officiell förhandsstatistik"
+    },
+    {
+      "name": "Premier League",
+      "url": "https://www.premierleague.com/en/news/4797197/predicted-line-ups-for-premier-league-teams-in-matchweek-16",
+      "use": "Färska trupp- och laguppgifter"
+    },
+    {
+      "name": "Klubbpresskonferenser / BBC-sammanställning",
+      "url": "https://fpldraft.co.uk/premier-league-press-conferences",
+      "use": "Tränarcitat och bekräftade tillgänglighetsbesked"
+    },
+    {
+      "name": "Stryktipsetdata",
+      "url": "https://stryktipsetdata.se/stryktipset/omgang-19-december-2026",
+      "use": "Form, skadelägesöversikt och marknadsjämförelse"
+    }
+  ],
   "matches": [
-    {"home":"Match 1 - hemma","away":"Match 1 - borta","picks":["1","X"],"note":""},
-    {"home":"Match 2 - hemma","away":"Match 2 - borta","picks":["1"],"note":""},
-    {"home":"Match 3 - hemma","away":"Match 3 - borta","picks":["1","X"],"note":""},
-    {"home":"Match 4 - hemma","away":"Match 4 - borta","picks":["1"],"note":""},
-    {"home":"Match 5 - hemma","away":"Match 5 - borta","picks":["X","2"],"note":""},
-    {"home":"Match 6 - hemma","away":"Match 6 - borta","picks":["1"],"note":""},
-    {"home":"Match 7 - hemma","away":"Match 7 - borta","picks":["1","2"],"note":""},
-    {"home":"Match 8 - hemma","away":"Match 8 - borta","picks":["1"],"note":""},
-    {"home":"Match 9 - hemma","away":"Match 9 - borta","picks":["1","X"],"note":""},
-    {"home":"Match 10 - hemma","away":"Match 10 - borta","picks":["2"],"note":""},
-    {"home":"Match 11 - hemma","away":"Match 11 - borta","picks":["1","2"],"note":""},
-    {"home":"Match 12 - hemma","away":"Match 12 - borta","picks":["1","X"],"note":""},
-    {"home":"Match 13 - hemma","away":"Match 13 - borta","picks":["1","X"],"note":""}
+    {
+      "number": 1,
+      "home": "Liverpool",
+      "away": "Tottenham",
+      "competition": "Premier League",
+      "kickoff": "lör 19 dec 18:30",
+      "picks": [
+        "X",
+        "2"
+      ],
+      "odds": {
+        "one": 1.87,
+        "draw": 4,
+        "two": 4.2
+      },
+      "streck": {
+        "one": 61,
+        "draw": 24,
+        "two": 15
+      },
+      "form": {
+        "home": "D/L/W/D/W",
+        "away": "L/D/D/W/W",
+        "home_1_3_5": "D | D/L/W | D/L/W/D/W",
+        "away_1_3_5": "L | L/D/D | L/D/D/W/W"
+      },
+      "ranking": {
+        "A": [
+          "X"
+        ],
+        "B": [
+          "2",
+          "1"
+        ],
+        "C": []
+      },
+      "note": "Liverpool är marknadsfavorit men ettan är tydligt överstreckad. Iraola bekräftade Gravenberch borta och Van Dijk som tveksam; tredje matchen på sju dagar ger rotations-/återhämtningsrisk. Hemmalaget har ändå fördel av Anfield, men Spurs bättre femmatchersform och värdet i X/2 styr bort från ettan."
+    },
+    {
+      "number": 2,
+      "home": "Manchester City",
+      "away": "Hull",
+      "competition": "Premier League",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "1"
+      ],
+      "odds": {
+        "one": 1.25,
+        "draw": 7.5,
+        "two": 11.5
+      },
+      "streck": {
+        "one": 72,
+        "draw": 17,
+        "two": 11
+      },
+      "form": {
+        "home": "D/D/W/D/D",
+        "away": "W/W/D/W/W",
+        "home_1_3_5": "D | D/D/W | D/D/W/D/D",
+        "away_1_3_5": "W | W/W/D | W/W/D/W/W"
+      },
+      "ranking": {
+        "A": [
+          "1"
+        ],
+        "B": [
+          "X"
+        ],
+        "C": [
+          "2"
+        ]
+      },
+      "note": "Stabil spik. City uppgav full trupp; Haaland vilades i veckan och är tillgänglig. Hull kommer välformade men saknar McBurnie minst 3–4 veckor, medan Belloumi är tillbaka i truppen. City-ettan är dessutom lägre streckad än oddsens cirka 78 procent."
+    },
+    {
+      "number": 3,
+      "home": "Leeds",
+      "away": "Fulham",
+      "competition": "Premier League",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "1",
+        "X"
+      ],
+      "odds": {
+        "one": 1.81,
+        "draw": 3.8,
+        "two": 4.8
+      },
+      "streck": {
+        "one": 63,
+        "draw": 23,
+        "two": 14
+      },
+      "form": {
+        "home": "D/W/L/W/W",
+        "away": "L/D/D/L/D",
+        "home_1_3_5": "D | D/W/L | D/W/L/W/W",
+        "away_1_3_5": "L | L/D/D | L/D/D/L/D"
+      },
+      "ranking": {
+        "A": [
+          "1"
+        ],
+        "B": [
+          "X"
+        ],
+        "C": [
+          "2"
+        ]
+      },
+      "note": "Leeds har tydlig formfördel och Fulham har fem kryss/förluster på sina senaste åtta. Farke har dock Aaronson och Okafor bekräftat borta samt sena tester på Calvert-Lewin, Gudmundsson och Justin. Fulhams Smith Rowe/Larsson tränar igen men är inte bekräftade. Ettan är överstreckad – gardera krysset."
+    },
+    {
+      "number": 4,
+      "home": "Bournemouth",
+      "away": "Coventry",
+      "competition": "Premier League",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "1"
+      ],
+      "odds": {
+        "one": 1.4,
+        "draw": 5.2,
+        "two": 8.5
+      },
+      "streck": {
+        "one": 72,
+        "draw": 16,
+        "two": 12
+      },
+      "form": {
+        "home": "L/L/D/W/W",
+        "away": "L/L/W/L/W",
+        "home_1_3_5": "L | L/L/D | L/L/D/W/W",
+        "away_1_3_5": "L | L/L/W | L/L/W/L/W"
+      },
+      "ranking": {
+        "A": [
+          "1"
+        ],
+        "B": [
+          "X"
+        ],
+        "C": [
+          "2"
+        ]
+      },
+      "note": "Bournemouths tränare rapporterade inga nya problem efter onsdagens match; däremot ska återhämtningen bedömas. Coventry har inga färska skador, men Wright är inte nära bekräftad återkomst och laget kommer från 0–6. Oddsen och marknaden stöder klar etta."
+    },
+    {
+      "number": 5,
+      "home": "Burnley",
+      "away": "Stoke",
+      "competition": "Championship",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "1",
+        "X"
+      ],
+      "odds": {
+        "one": 2.63,
+        "draw": 3.45,
+        "two": 2.8
+      },
+      "streck": {
+        "one": 32,
+        "draw": 28,
+        "two": 40
+      },
+      "form": {
+        "home": "L/D/D/W/L",
+        "away": "W/L/W/L/W",
+        "home_1_3_5": "L | L/D/D | L/D/D/W/L",
+        "away_1_3_5": "W | W/L/W | W/L/W/L/W"
+      },
+      "ranking": {
+        "A": [
+          "X"
+        ],
+        "B": [
+          "1",
+          "2"
+        ],
+        "C": []
+      },
+      "note": "Kupongens mest jämna match. Stoke har bättre resultatform men Burnley är tydligt understreckat och EFL noterar att Burnley är obesegrat i sju ligamöten med Stoke (4–3–0). Hemma/X fångar jämvikten och värdet; bortaspik undviks."
+    },
+    {
+      "number": 6,
+      "home": "Derby",
+      "away": "Lincoln",
+      "competition": "Championship",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "X",
+        "2"
+      ],
+      "odds": {
+        "one": 2.35,
+        "draw": 3.45,
+        "two": 3.15
+      },
+      "streck": {
+        "one": 51,
+        "draw": 27,
+        "two": 22
+      },
+      "form": {
+        "home": "W/W/D/D/L",
+        "away": "D/W/L/D/L",
+        "home_1_3_5": "W | W/W/D | W/W/D/D/L",
+        "away_1_3_5": "D | D/W/L | D/W/L/D/L"
+      },
+      "ranking": {
+        "A": [
+          "X"
+        ],
+        "B": [
+          "2",
+          "1"
+        ],
+        "C": []
+      },
+      "note": "Derby är överstreckat med omkring tio procentenheter mot oddsens sannolikhet. Lincoln har historiskt svagt mot Derby (1 seger på 11 enligt EFL), men tabelläget är pressat för båda och Derby ska inte spikas till den strecknivån. X2 är kupongens offensiva värdedrag."
+    },
+    {
+      "number": 7,
+      "home": "Middlesbrough",
+      "away": "Portsmouth",
+      "competition": "Championship",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "1"
+      ],
+      "odds": {
+        "one": 1.43,
+        "draw": 4.9,
+        "two": 7.5
+      },
+      "streck": {
+        "one": 72,
+        "draw": 16,
+        "two": 12
+      },
+      "form": {
+        "home": "W/W/D/L/W",
+        "away": "L/W/L/L/W",
+        "home_1_3_5": "W | W/W/D | W/W/D/L/W",
+        "away_1_3_5": "L | L/W/L | L/W/L/L/W"
+      },
+      "ranking": {
+        "A": [
+          "1"
+        ],
+        "B": [
+          "X"
+        ],
+        "C": [
+          "2"
+        ]
+      },
+      "note": "Middlesbrough leder Championship på den kontrollerade tabellbilden och har klart bättre form. Portsmouth är ojämna och har begränsad bortaprofil. Oddsen (ca 67 procent) och hemmafördelen räcker för spik, trots högt streck."
+    },
+    {
+      "number": 8,
+      "home": "Norwich",
+      "away": "Wolverhampton",
+      "competition": "Championship",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "2"
+      ],
+      "odds": {
+        "one": 3.05,
+        "draw": 3.7,
+        "two": 2.33
+      },
+      "streck": {
+        "one": 24,
+        "draw": 30,
+        "two": 46
+      },
+      "form": {
+        "home": "D/D/D/D/D",
+        "away": "D/W/W/D/W",
+        "home_1_3_5": "D | D/D/D | D/D/D/D/D",
+        "away_1_3_5": "D | D/W/W | D/W/W/D/W"
+      },
+      "ranking": {
+        "A": [
+          "2"
+        ],
+        "B": [
+          "X"
+        ],
+        "C": [
+          "1"
+        ]
+      },
+      "note": "Wolves har tydlig formkurva och kan med seger återta förstaplatsen inför julen. Norwich har fem raka kryss och är utan vinst i sex ligamöten med Wolves. Bortaspik är rimlig trots att krysset är logisk reserv."
+    },
+    {
+      "number": 9,
+      "home": "Southampton",
+      "away": "Blackburn",
+      "competition": "Championship",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "1",
+        "X"
+      ],
+      "odds": {
+        "one": 1.6,
+        "draw": 4.4,
+        "two": 5.6
+      },
+      "streck": {
+        "one": 69,
+        "draw": 18,
+        "two": 13
+      },
+      "form": {
+        "home": "L/D/L/W/D",
+        "away": "L/D/L/W/W",
+        "home_1_3_5": "L | L/D/L | L/D/L/W/D",
+        "away_1_3_5": "L | L/D/L | L/D/L/W/W"
+      },
+      "ranking": {
+        "A": [
+          "1"
+        ],
+        "B": [
+          "X"
+        ],
+        "C": [
+          "2"
+        ]
+      },
+      "note": "Southampton är rätt favorit hemma men kommer med skakigare femmatchersrad än strecken antyder; Blackburn har två raka segrar. Ettan ligger högre än oddsens cirka 61 procent, så 1X skyddar mot ett allt för bortglömt kryss."
+    },
+    {
+      "number": 10,
+      "home": "Wrexham",
+      "away": "Queens Park Rangers",
+      "competition": "Championship",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "1",
+        "X"
+      ],
+      "odds": {
+        "one": 2.38,
+        "draw": 3.35,
+        "two": 3.2
+      },
+      "streck": {
+        "one": 44,
+        "draw": 29,
+        "two": 27
+      },
+      "form": {
+        "home": "L/W/D/W/D",
+        "away": "W/L/L/D/D",
+        "home_1_3_5": "L | L/W/D | L/W/D/W/D",
+        "away_1_3_5": "W | W/L/L | W/L/L/D/D"
+      },
+      "ranking": {
+        "A": [
+          "1"
+        ],
+        "B": [
+          "X",
+          "2"
+        ],
+        "C": []
+      },
+      "note": "Ovanligt jämn prissättning. Wrexham har bättre poängtrend och hemmafördel, medan QPR avslutat med två kryss och har mindre skadebelastning i översikten. 1X, med krysset som viktig täckning."
+    },
+    {
+      "number": 11,
+      "home": "Leyton Orient",
+      "away": "Notts County",
+      "competition": "League One",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "X",
+        "2"
+      ],
+      "odds": {
+        "one": 2.45,
+        "draw": 3.35,
+        "two": 2.8
+      },
+      "streck": {
+        "one": 49,
+        "draw": 27,
+        "two": 24
+      },
+      "form": {
+        "home": "L/W/W/W/W",
+        "away": "W/W/D/D/L",
+        "home_1_3_5": "L | L/W/W | L/W/W/W/W",
+        "away_1_3_5": "W | W/W/D | W/W/D/D/L"
+      },
+      "ranking": {
+        "A": [
+          "X"
+        ],
+        "B": [
+          "2",
+          "1"
+        ],
+        "C": []
+      },
+      "note": "Orient har stark resultatserie, men hemmatecknet är kupongens tydligaste överspel (ungefär +11 procentenheter). Notts County vann 4–1 borta mot Peterborough i tisdags enligt lokal sammanställning och marknaden bedömer matchen långt jämnare. X2 för spelvärde."
+    },
+    {
+      "number": 12,
+      "home": "Reading",
+      "away": "Leicester",
+      "competition": "League One",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "2"
+      ],
+      "odds": {
+        "one": 2.43,
+        "draw": 3.7,
+        "two": 2.63
+      },
+      "streck": {
+        "one": 41,
+        "draw": 26,
+        "two": 33
+      },
+      "form": {
+        "home": "W/L/W/L/L",
+        "away": "W/L/W/D/W",
+        "home_1_3_5": "W | W/L/W | W/L/W/L/L",
+        "away_1_3_5": "W | W/L/W | W/L/W/D/W"
+      },
+      "ranking": {
+        "A": [
+          "2"
+        ],
+        "B": [
+          "X",
+          "1"
+        ],
+        "C": []
+      },
+      "note": "Leicester har bättre femmatchersform och ligger betydligt högre i League One-tabellen. Bortalaget har fler rapporterade skador, men marknaden håller ändå tvåan som knappt mest sannolik och den är mindre streckad än ettan. Rak tvåa för att hålla systemet inom budget."
+    },
+    {
+      "number": 13,
+      "home": "Wigan",
+      "away": "Peterborough",
+      "competition": "League One",
+      "kickoff": "lör 19 dec 16:00",
+      "picks": [
+        "X",
+        "2"
+      ],
+      "odds": {
+        "one": 2.23,
+        "draw": 3.65,
+        "two": 2.9
+      },
+      "streck": {
+        "one": 54,
+        "draw": 28,
+        "two": 18
+      },
+      "form": {
+        "home": "W/D/D/W/W",
+        "away": "L/D/D/L/L",
+        "home_1_3_5": "W | W/D/D | W/D/D/W/W",
+        "away_1_3_5": "L | L/D/D | L/D/D/L/L"
+      },
+      "ranking": {
+        "A": [
+          "2"
+        ],
+        "B": [
+          "X",
+          "1"
+        ],
+        "C": []
+      },
+      "note": "Wigan har formfördelen men ettan är hårt streckad. Peterborough är sist i den aktuella tabellbilden och kommer från svag form, men tvåan är den största marknadsmässiga värdeavvikelsen: ca 32 procents odds-chans mot 18 procents streck. X2 ger utdelningspotential."
+    }
   ]
 }
-
