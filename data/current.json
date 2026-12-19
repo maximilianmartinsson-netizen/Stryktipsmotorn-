@@ -1,7 +1,7 @@
 {
   "title": "Stryktipset – veckogenomgång 19 december 2026",
-  "published_at": "2026-12-19T13:01:25+01:00",
-  "status": "lördagens första slutkontroll klar – inget spel lämnat",
+  "published_at": "2026-12-19T14:00:45+01:00",
+  "status": "sista lördagskontrollen klar – redo före 15:00, inget spel lämnat",
   "round": {
     "date": "2026-12-19",
     "week": 51,
@@ -61,6 +61,26 @@
       "name": "Premier League, domartillsättningar",
       "url": "https://www.premierleague.com/en/news/4777686/premier-league-referee-appointments-matchweek-16-officials",
       "use": "Officiella domare"
+    },
+    {
+      "name": "Liverpool FC, slutlig lagnyhet",
+      "url": "https://www.liverpoolfc.com/news/liverpool-v-tottenham-hotspur-team-news-dec-2026",
+      "use": "Officiella bekräftade truppbesked"
+    },
+    {
+      "name": "Manchester City, lagnyhet",
+      "url": "https://www.mancity.com/news/mens/manchester-city-v-hull-city-enzo-maresca-provides-injury-update-63933183",
+      "use": "Officiellt skade- och tillgänglighetsbesked"
+    },
+    {
+      "name": "Fulham FC, matchpreview",
+      "url": "https://www.fulhamfc.com/news/2026/december/18/matchday-preview-leeds/",
+      "use": "Officiell lagnyhet och väderprognos"
+    },
+    {
+      "name": "Leeds United, matchpreview",
+      "url": "https://www.leedsunited.com/en/news/leeds-united-vs-fulham-team-news-key-stats-and-everything-you-need-to-know",
+      "use": "Officiell form- och matchinformation"
     }
   ],
   "matches": [
@@ -100,7 +120,7 @@
         ],
         "C": []
       },
-      "note": "Liverpool är marknadsfavorit men ettan är tydligt överstreckad. Iraola bekräftade Gravenberch borta och Van Dijk som tveksam; tredje matchen på sju dagar ger rotations-/återhämtningsrisk. Hemmalaget har ändå fördel av Anfield, men Spurs bättre femmatchersform och värdet i X/2 styr bort från ettan."
+      "note": "Lördag 14:00: Liverpool bekräftar Gravenberch, Conor Bradley, Ekitike, Leoni och Endo borta; Van Dijk bedöms fortsatt som svår att få klar. Spurs har Van Hecke och Tonali tillgängliga, medan Adarabioyo och Williams-Barnett saknas (Mudryk, Xavi Simons, Odobert och Savio fortsatt ej tillgängliga). Hemmaettan är hårt streckad; X2 behålls för skadorna, den sena avsparkstiden efter cupbelastning och marknadsvärdet."
     },
     {
       "number": 2,
@@ -138,7 +158,7 @@
           "2"
         ]
       },
-      "note": "Stabil spik. City uppgav full trupp; Haaland vilades i veckan och är tillgänglig. Hull kommer välformade men saknar McBurnie minst 3–4 veckor, medan Belloumi är tillbaka i truppen. City-ettan är dessutom lägre streckad än oddsens cirka 78 procent."
+      "note": "Lördag 14:00: City bekräftar att Kovačić är enda skadan; O'Reilly och Semenyo är tillbaka, övriga tillgängliga. City roterade kraftigt i cupen i veckan. Hull har fortsatt flera rapporterade frånvaronamn och McBurnie är borta. Etta kvar som systemets tydligaste spik."
     },
     {
       "number": 3,
@@ -177,7 +197,7 @@
           "2"
         ]
       },
-      "note": "Leeds har tydlig formfördel och Fulham har fem kryss/förluster på sina senaste åtta. Farke har dock Aaronson och Okafor bekräftat borta samt sena tester på Calvert-Lewin, Gudmundsson och Justin. Fulhams Smith Rowe/Larsson tränar igen men är inte bekräftade. Ettan är överstreckad – gardera krysset."
+      "note": "Lördag 14:00: Leeds bekräftar Aaronson och Okafor borta, men Gudmundsson, Justin och Calvert-Lewin har endast mindre smällar och väntas inte missas. Fulham har Bassey tillbaka från avstängning, medan Smith Rowe/Larsson sannolikt siktar på Boxing Day och flera är fortsatt borta. Leeds är obesegrat hemma i ligan sedan mars och Fulham obesegrat borta sedan oktober. 1X kvar: hemmastyrkan väger tungt men ettan är klart överstreckad."
     },
     {
       "number": 4,
@@ -562,13 +582,14 @@
     }
   ],
   "last_checked": {
-    "at": "2026-12-19 13:01 svensk tid",
+    "at": "2026-12-19 14:00 svensk tid",
     "changes_since_friday": [
-      "Odds och streck uppdaterade från 12:49 svensk tid; de kan ändras fram till spelstopp 15:59.",
-      "EFL:s färska förhandsstatistik stärker Derby hemma och bekräftar starka hemmaserier för Middlesbrough och Southampton.",
-      "Leyton Orients officiella preview bekräftar flera frånvaronamn; ingen verifierad plan-, rese- eller vädervarning som motiverar teckenändring har hittats."
+      "Slutkontroll mot officiella klubbuppdateringar, EFL/Premier League och senast tillgängliga marknadsdata.",
+      "Inga verifierade sena avstängningar, planproblem, resehinder eller vädervarningar som motiverar teckenändring.",
+      "Systemet står kvar på 256 rader; de två bekräftade truppuppdateringarna för City och Leeds/Fulham är införda."
     ],
-    "weather": "Prognosen för engelska matchorter är cirka 6–10°C, lokala skurar på flera håll och ingen bekräftad matchpåverkan. Liverpool väntas få skurar tidigare på dagen men klarare kring kvällsmatchen.",
-    "officials": "Domare kontrollerade i Premier League/EFL:s officiella tillsättningar. Inga domaruppgifter har ensamma gett skäl att ändra tecken."
+    "market": "Senast verifierade kompletta streck-/oddssnapshot: 12:49 svensk tid. Odds och streck kan fortfarande röra sig före spelstopp.",
+    "weather": "Ingen verifierad matchpåverkan. Flera spelorter har risk för lätta skurar och cirka 6–10°C; Leeds rapporterar torrt och cirka 9°C.",
+    "officials": "Inga sena ändringar i officiella domartillsättningar har hittats."
   }
 }
