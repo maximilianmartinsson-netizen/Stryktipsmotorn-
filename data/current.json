@@ -1,7 +1,7 @@
 {
   "title": "Stryktipset – veckogenomgång 19 december 2026",
-  "published_at": "2026-12-18T18:04:57+01:00",
-  "status": "analys klar – inget spel lämnat",
+  "published_at": "2026-12-19T13:01:25+01:00",
+  "status": "lördagens första slutkontroll klar – inget spel lämnat",
   "round": {
     "date": "2026-12-19",
     "week": 51,
@@ -13,8 +13,8 @@
     "type": "Reducerat matematiskt system",
     "rows": 256,
     "cost_sek": 256,
-    "picks": "X2,1,1X,1,1X,X2,1,2,1X,1X,X2,2,X2",
-    "note": "Åtta halvgarderingar; 2^8 = 256 rader. Inget spel är lämnat."
+    "picks": "X2,1,1X,1,1X,1X,1,2,1X,1X,X2,2,X2",
+    "note": "Åtta halvgarderingar; 2^8 = 256 rader. Lördag 13:01: Derby ändrad från X2 till 1X efter verifierad hemma-/bortaform. Inget spel är lämnat."
   },
   "sources": [
     {
@@ -41,6 +41,26 @@
       "name": "Stryktipsetdata",
       "url": "https://stryktipsetdata.se/stryktipset/omgang-19-december-2026",
       "use": "Form, skadelägesöversikt och marknadsjämförelse"
+    },
+    {
+      "name": "Stryktipset streck och odds, kontroll 19 dec 12:49",
+      "url": "https://stryktipsettips.se/stryktipset-streck/",
+      "use": "Aktuella odds, streck och marknadens sannolikheter"
+    },
+    {
+      "name": "Leyton Orient FC, matchpreview",
+      "url": "https://www.leytonorient.com/news/2026/december/18/Match-Preview--Notts-County--H--/",
+      "use": "Officiella truppbesked"
+    },
+    {
+      "name": "EFL, förhandsstatistik",
+      "url": "https://www.efl.com/news/2026/december/18/sky-bet-championship--pre-match-stat-pack/",
+      "use": "Aktuell hemma/borta-, form- och H2H-statistik"
+    },
+    {
+      "name": "Premier League, domartillsättningar",
+      "url": "https://www.premierleague.com/en/news/4777686/premier-league-referee-appointments-matchweek-16-officials",
+      "use": "Officiella domare"
     }
   ],
   "matches": [
@@ -55,14 +75,14 @@
         "2"
       ],
       "odds": {
-        "one": 1.87,
+        "one": 1.96,
         "draw": 4,
-        "two": 4.2
+        "two": 3.8
       },
       "streck": {
-        "one": 61,
+        "one": 62,
         "draw": 24,
-        "two": 15
+        "two": 14
       },
       "form": {
         "home": "D/L/W/D/W",
@@ -92,14 +112,14 @@
         "1"
       ],
       "odds": {
-        "one": 1.25,
+        "one": 1.23,
         "draw": 7.5,
-        "two": 11.5
+        "two": 13
       },
       "streck": {
-        "one": 72,
+        "one": 75,
         "draw": 17,
-        "two": 11
+        "two": 8
       },
       "form": {
         "home": "D/D/W/D/D",
@@ -131,14 +151,14 @@
         "X"
       ],
       "odds": {
-        "one": 1.81,
-        "draw": 3.8,
-        "two": 4.8
+        "one": 1.87,
+        "draw": 3.7,
+        "two": 4.6
       },
       "streck": {
         "one": 63,
-        "draw": 23,
-        "two": 14
+        "draw": 25,
+        "two": 12
       },
       "form": {
         "home": "D/W/L/W/W",
@@ -169,14 +189,14 @@
         "1"
       ],
       "odds": {
-        "one": 1.4,
-        "draw": 5.2,
-        "two": 8.5
+        "one": 1.42,
+        "draw": 5.25,
+        "two": 8
       },
       "streck": {
-        "one": 72,
-        "draw": 16,
-        "two": 12
+        "one": 77,
+        "draw": 14,
+        "two": 9
       },
       "form": {
         "home": "L/L/D/W/W",
@@ -208,9 +228,9 @@
         "X"
       ],
       "odds": {
-        "one": 2.63,
+        "one": 2.6,
         "draw": 3.45,
-        "two": 2.8
+        "two": 2.75
       },
       "streck": {
         "one": 32,
@@ -233,7 +253,7 @@
         ],
         "C": []
       },
-      "note": "Kupongens mest jämna match. Stoke har bättre resultatform men Burnley är tydligt understreckat och EFL noterar att Burnley är obesegrat i sju ligamöten med Stoke (4–3–0). Hemma/X fångar jämvikten och värdet; bortaspik undviks."
+      "note": "Lördag 13:01: EFL bekräftar att Burnley är obesegrat i sju ligamöten med Stoke men också utan hemmaseger i 25 raka ligamatcher; Stoke har förlorat sina två senaste bortamatcher. Den tydliga lågmåls-H2H-bilden (åtta mål på nio möten på Turf Moor) gör 1X fortsatt rimligt, med krysset centralt."
     },
     {
       "number": 6,
@@ -242,8 +262,8 @@
       "competition": "Championship",
       "kickoff": "lör 19 dec 16:00",
       "picks": [
-        "X",
-        "2"
+        "1",
+        "X"
       ],
       "odds": {
         "one": 2.35,
@@ -251,8 +271,8 @@
         "two": 3.15
       },
       "streck": {
-        "one": 51,
-        "draw": 27,
+        "one": 52,
+        "draw": 26,
         "two": 22
       },
       "form": {
@@ -263,15 +283,16 @@
       },
       "ranking": {
         "A": [
-          "X"
-        ],
-        "B": [
-          "2",
           "1"
         ],
-        "C": []
+        "B": [
+          "X"
+        ],
+        "C": [
+          "2"
+        ]
       },
-      "note": "Derby är överstreckat med omkring tio procentenheter mot oddsens sannolikhet. Lincoln har historiskt svagt mot Derby (1 seger på 11 enligt EFL), men tabelläget är pressat för båda och Derby ska inte spikas till den strecknivån. X2 är kupongens offensiva värdedrag."
+      "note": "Lördag 13:01: viktig omvärdering. Derby har vunnit sina två senaste ligamatcher – lika många som på de 20 före – och Lincoln har förlorat fyra raka bortamatcher. Derby har dessutom 13 vinster och ett kryss på 14 hemmaligamöten med Lincoln. Ettan är fortfarande överstreckad, därför 1X i stället för rak etta, men X2 stryks."
     },
     {
       "number": 7,
@@ -283,14 +304,14 @@
         "1"
       ],
       "odds": {
-        "one": 1.43,
-        "draw": 4.9,
+        "one": 1.44,
+        "draw": 4.8,
         "two": 7.5
       },
       "streck": {
-        "one": 72,
+        "one": 75,
         "draw": 16,
-        "two": 12
+        "two": 9
       },
       "form": {
         "home": "W/W/D/L/W",
@@ -309,7 +330,7 @@
           "2"
         ]
       },
-      "note": "Middlesbrough leder Championship på den kontrollerade tabellbilden och har klart bättre form. Portsmouth är ojämna och har begränsad bortaprofil. Oddsen (ca 67 procent) och hemmafördelen räcker för spik, trots högt streck."
+      "note": "Lördag 13:01: den breda analysen håller. Middlesbrough är obesegrat i 12 raka hemmaligamatcher (9–3–0); Portsmouth har samtidigt tre förluster på sina senaste fyra ligamatcher. Historiken gynnar Portsmouth, men är äldre och väger mindre än hemmastyrkan. Ettan kvar."
     },
     {
       "number": 8,
@@ -321,14 +342,14 @@
         "2"
       ],
       "odds": {
-        "one": 3.05,
+        "one": 3.15,
         "draw": 3.7,
-        "two": 2.33
+        "two": 2.25
       },
       "streck": {
-        "one": 24,
-        "draw": 30,
-        "two": 46
+        "one": 21,
+        "draw": 29,
+        "two": 50
       },
       "form": {
         "home": "D/D/D/D/D",
@@ -347,7 +368,7 @@
           "1"
         ]
       },
-      "note": "Wolves har tydlig formkurva och kan med seger återta förstaplatsen inför julen. Norwich har fem raka kryss och är utan vinst i sex ligamöten med Wolves. Bortaspik är rimlig trots att krysset är logisk reserv."
+      "note": "Lördag 13:01: Wolves är obesegrat i 12 raka ligamatcher (8–4–0), medan Norwich har fem raka kryss och inte vunnit på sex ligamöten med Wolves. Marknaden har skärpt Wolves till 2,25. Bortaspiken kvar."
     },
     {
       "number": 9,
@@ -360,14 +381,14 @@
         "X"
       ],
       "odds": {
-        "one": 1.6,
-        "draw": 4.4,
+        "one": 1.61,
+        "draw": 4.3,
         "two": 5.6
       },
       "streck": {
-        "one": 69,
-        "draw": 18,
-        "two": 13
+        "one": 74,
+        "draw": 16,
+        "two": 10
       },
       "form": {
         "home": "L/D/L/W/D",
@@ -386,7 +407,7 @@
           "2"
         ]
       },
-      "note": "Southampton är rätt favorit hemma men kommer med skakigare femmatchersrad än strecken antyder; Blackburn har två raka segrar. Ettan ligger högre än oddsens cirka 61 procent, så 1X skyddar mot ett allt för bortglömt kryss."
+      "note": "Lördag 13:01: Southampton är obesegrat i 20 raka hemmaligamatcher (15–5–0); Blackburn har bara en seger på 21 bortamatcher mot Southampton. Strecken har stigit till 74% på ettan medan oddsens andel är cirka 60%, därför behålls 1X snarare än spik."
     },
     {
       "number": 10,
@@ -401,12 +422,12 @@
       "odds": {
         "one": 2.38,
         "draw": 3.35,
-        "two": 3.2
+        "two": 3.15
       },
       "streck": {
-        "one": 44,
+        "one": 47,
         "draw": 29,
-        "two": 27
+        "two": 24
       },
       "form": {
         "home": "L/W/D/W/D",
@@ -424,7 +445,7 @@
         ],
         "C": []
       },
-      "note": "Ovanligt jämn prissättning. Wrexham har bättre poängtrend och hemmafördel, medan QPR avslutat med två kryss och har mindre skadebelastning i översikten. 1X, med krysset som viktig täckning."
+      "note": "Lördag 13:01: Wrexham har hållit nollan i tre av sina fyra senaste hemmaligamatcher. QPR har bara en bortaseger på sina senaste åtta. Det förstärker 1X; ingen anledning att ändra."
     },
     {
       "number": 11,
@@ -442,9 +463,9 @@
         "two": 2.8
       },
       "streck": {
-        "one": 49,
+        "one": 48,
         "draw": 27,
-        "two": 24
+        "two": 25
       },
       "form": {
         "home": "L/W/W/W/W",
@@ -462,7 +483,7 @@
         ],
         "C": []
       },
-      "note": "Orient har stark resultatserie, men hemmatecknet är kupongens tydligaste överspel (ungefär +11 procentenheter). Notts County vann 4–1 borta mot Peterborough i tisdags enligt lokal sammanställning och marknaden bedömer matchen långt jämnare. X2 för spelvärde."
+      "note": "Lördag 13:01: officiell Orient-preview bekräftar Chinedu och Hayden borta, El Mizouni tveksam samt Oyekunle, Dovin, Archibald och O'Neill fortsatt frånvarande. Notts County har vunnit sina tre senaste tävlingsmatcher och 4–1 borta mot Peterborough senast. Hemmaettan är fortsatt överstreckad – X2 kvar."
     },
     {
       "number": 12,
@@ -475,13 +496,13 @@
       ],
       "odds": {
         "one": 2.43,
-        "draw": 3.7,
+        "draw": 3.65,
         "two": 2.63
       },
       "streck": {
         "one": 41,
-        "draw": 26,
-        "two": 33
+        "draw": 24,
+        "two": 35
       },
       "form": {
         "home": "W/L/W/L/L",
@@ -512,14 +533,14 @@
         "2"
       ],
       "odds": {
-        "one": 2.23,
-        "draw": 3.65,
+        "one": 2.25,
+        "draw": 3.6,
         "two": 2.9
       },
       "streck": {
-        "one": 54,
+        "one": 56,
         "draw": 28,
-        "two": 18
+        "two": 16
       },
       "form": {
         "home": "W/D/D/W/W",
@@ -539,5 +560,15 @@
       },
       "note": "Wigan har formfördelen men ettan är hårt streckad. Peterborough är sist i den aktuella tabellbilden och kommer från svag form, men tvåan är den största marknadsmässiga värdeavvikelsen: ca 32 procents odds-chans mot 18 procents streck. X2 ger utdelningspotential."
     }
-  ]
+  ],
+  "last_checked": {
+    "at": "2026-12-19 13:01 svensk tid",
+    "changes_since_friday": [
+      "Odds och streck uppdaterade från 12:49 svensk tid; de kan ändras fram till spelstopp 15:59.",
+      "EFL:s färska förhandsstatistik stärker Derby hemma och bekräftar starka hemmaserier för Middlesbrough och Southampton.",
+      "Leyton Orients officiella preview bekräftar flera frånvaronamn; ingen verifierad plan-, rese- eller vädervarning som motiverar teckenändring har hittats."
+    ],
+    "weather": "Prognosen för engelska matchorter är cirka 6–10°C, lokala skurar på flera håll och ingen bekräftad matchpåverkan. Liverpool väntas få skurar tidigare på dagen men klarare kring kvällsmatchen.",
+    "officials": "Domare kontrollerade i Premier League/EFL:s officiella tillsättningar. Inga domaruppgifter har ensamma gett skäl att ändra tecken."
+  }
 }
