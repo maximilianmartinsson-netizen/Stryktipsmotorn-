@@ -1,0 +1,338 @@
+{
+  "title": "Stryktipset vecka 51 – rättning 19 december 2026",
+  "round": {
+    "date": "2026-12-19",
+    "week": 51,
+    "id": 4984
+  },
+  "summary": "Slutkupongen 14:00: 9 rätt som bäst av 13, 4 fel (match 1, 4, 8, 12). 256 fiktiva rader, 0 kr i beräknad utdelning (inga rader med minst 10 rätt). Målet 13 rätt uppnåddes inte; systemet utvärderas utan att anta att spel faktiskt lämnats. Huvudmissar: överprioriterat streckvärde i Liverpool, hög osäkerhet i Wolves/Leicester-spikarna och intern motsägelse i Reading–Leicester. Bournemouths sena poängtapp var ett sannolikt men mindre vanligt alternativutfall.",
+  "lessons": [
+    "Skilj sannolikhet från streckvärde och redovisa båda före spelstopp. Förstahandsrankning och motivering ska stämma med underlaget; vid avvikelse från odds, ange verifierad anledning och dokumentera en egen 1/X/2-prognos.",
+    "Granska osäkra spikar och fördelning av garderingar i fiktiva tester med oförändrat budgettak 256 kr; jämför med en fast referens baserad på marginalrensade odds. Gårdagens svaga spikar var Wolves (43,1 %) och Leicester (35,7 %). Ingen höjd insats efter missar.",
+    "Testa form, motståndskvalitet, hemma/borta, skador, återhämtning och H2H över många omgångar med sparade förhandsdata. Följ kalibrering och träffsäkerhet; ändra inte vikter enbart på grund av en enstaka match eller ett sent mål."
+  ],
+  "forecast_commit": "488e38d27bbf1e02bc3bcbd68c18f305f50b02a9",
+  "forecast_url": "https://github.com/maximilianmartinsson-netizen/Stryktipsmotorn-/blob/488e38d27bbf1e02bc3bcbd68c18f305f50b02a9/data/current.json",
+  "result": "111XXX111121X",
+  "budget_sek": 256,
+  "rows": 256,
+  "maximum_correct": 9,
+  "misses": [
+    1,
+    4,
+    8,
+    12
+  ],
+  "hypothetical_payout_sek": 0,
+  "actual_bet_confirmed": false,
+  "market_snapshot": "2026-12-19 12:49 Europe/Stockholm",
+  "odds_probabilities_note": "Ordning 1/X/2; 1/odds dividerat med summan av de tre inversa oddsen. Marknadsapproximation, inte motorns egen kalibrerade prognos.",
+  "evaluation": {
+    "expected_covered_matches_market_approx": 8.294342842400546,
+    "all_thirteen_probability_market_approx": 0.002070764121207842,
+    "reference_method": "Retrospektiv jämförelse med datamässigt tillåten metod: börja med högsta marginalrensade odds-sannolikhet i varje match; 8 halvgarderingar där näst högsta sannolikheten relativt den högsta är störst. Ingen facitdata används för valen. Samma 256 rader. Metoden var inte förhandsregistrerad och ska utvärderas på nya fiktiva omgångar.",
+    "reference_max_correct": 9,
+    "reference_expected_covered_matches_market_approx": 9.128042793898082,
+    "reference_all_thirteen_probability_market_approx": 0.009421649829771483,
+    "assumption": "Produkten av täckta teckens odds-sannolikhet för varje match antar oberoende mellan matcherna och odds som approximativt sanna sannolikheter. Inget vinstlöfte, ingen uppskattning av faktisk lönsamhet.",
+    "limitations": "Inga egna numeriska förhandsprognoser sparades för 1/X/2. Därför kan modellens kalibrering inte mätas för denna omgång. Ingen oberoende kontroll av samtliga historiska förhandsuppgifter utförd. Ett enda stickprov bevisar inte förbättring."
+  },
+  "system_type_note": "8 halvgarderingar och 5 enkelstreck innebär ett fullt matematiskt M-system (ej reducerat), 2^8 = 256.",
+  "matches": [
+    {
+      "n": 1,
+      "match": "Liverpool–Tottenham",
+      "pick": "X2",
+      "result": "1",
+      "hit": false,
+      "oddsP": [
+        49.9,
+        24.4,
+        25.7
+      ],
+      "coverage": 50.1,
+      "streck": [
+        62,
+        24,
+        14
+      ],
+      "a": [
+        "X"
+      ],
+      "assessment": "Analys-/målmiss: den sparade analysen prioriterade streckvärde, skador och belastning framför den största marginalrensade odds-sannolikheten på 49,9 %. Skadeuppgifter får sänka sannolikhet först när effekten kan motiveras; att vara överstreckad är inte samma sak som att ett utfall är osannolikt. Matchen var jämn och avgjordes sent, så utfallet i sig bevisar inte analysens felaktighet. Den sparade formraden för Tottenham L/D/D/W/W är dessutom inte bättre än Liverpools D/L/W/D/W om W=3, D=1, L=0."
+    },
+    {
+      "n": 2,
+      "match": "Manchester City–Hull",
+      "pick": "1",
+      "result": "1",
+      "hit": true,
+      "oddsP": [
+        79.5,
+        13,
+        7.5
+      ],
+      "coverage": 79.5,
+      "streck": [
+        75,
+        17,
+        8
+      ],
+      "a": [
+        "1"
+      ],
+      "assessment": "Träff. Högsta odds-sannolikheten för ett enskilt tecken på kupongen: 79,5 %. Stöd i lagnyheter."
+    },
+    {
+      "n": 3,
+      "match": "Leeds–Fulham",
+      "pick": "1X",
+      "result": "1",
+      "hit": true,
+      "oddsP": [
+        52.3,
+        26.4,
+        21.3
+      ],
+      "coverage": 78.7,
+      "streck": [
+        63,
+        25,
+        12
+      ],
+      "a": [
+        "1"
+      ],
+      "assessment": "Träff. Hemmafördel identifierad; rätt tecken inkluderat även om 1:an var överstreckad."
+    },
+    {
+      "n": 4,
+      "match": "Bournemouth–Coventry",
+      "pick": "1",
+      "result": "X",
+      "hit": false,
+      "oddsP": [
+        69.1,
+        18.7,
+        12.3
+      ],
+      "coverage": 69.1,
+      "streck": [
+        77,
+        14,
+        9
+      ],
+      "a": [
+        "1"
+      ],
+      "assessment": "Utfallsmiss med högre slumpvariation. Oddssnapshot gav ettan 69,1 % och krysset 18,7 %. Före matchen syntes dock svag senaste form (L/L/D) och osäker återhämtning. Sen Coventry-kvittering är efterhandsinformation, inte en förhandsindikator. Hypotes att testa: värdera återhämtning, underliggande spel och hemma/borta mer uttryckligt."
+    },
+    {
+      "n": 5,
+      "match": "Burnley–Stoke",
+      "pick": "1X",
+      "result": "X",
+      "hit": true,
+      "oddsP": [
+        37,
+        27.9,
+        35
+      ],
+      "coverage": 65,
+      "streck": [
+        32,
+        28,
+        40
+      ],
+      "a": [
+        "X"
+      ],
+      "assessment": "Träff på krysset; den sparade H2H-berättelsen om få mål gav inte stöd för själva 3–3-resultatet. En träff validerar inte automatiskt motiveringen."
+    },
+    {
+      "n": 6,
+      "match": "Derby–Lincoln",
+      "pick": "1X",
+      "result": "X",
+      "hit": true,
+      "oddsP": [
+        41.2,
+        28.1,
+        30.7
+      ],
+      "coverage": 69.3,
+      "streck": [
+        52,
+        26,
+        22
+      ],
+      "a": [
+        "1"
+      ],
+      "assessment": "Träff på krysset som ingick både före och efter ändringen X2 till 1X; själva ändringen till 1 kan alltså inte få kredit för träffen."
+    },
+    {
+      "n": 7,
+      "match": "Middlesbrough–Portsmouth",
+      "pick": "1",
+      "result": "1",
+      "hit": true,
+      "oddsP": [
+        67,
+        20.1,
+        12.9
+      ],
+      "coverage": 67,
+      "streck": [
+        75,
+        16,
+        9
+      ],
+      "a": [
+        "1"
+      ],
+      "assessment": "Träff. Etta och stark dokumenterad aktuell hemmaform; marknadens odds 67,0 %."
+    },
+    {
+      "n": 8,
+      "match": "Norwich–Wolverhampton",
+      "pick": "2",
+      "result": "1",
+      "hit": false,
+      "oddsP": [
+        30.8,
+        26.2,
+        43.1
+      ],
+      "coverage": 43.1,
+      "streck": [
+        21,
+        29,
+        50
+      ],
+      "a": [
+        "2"
+      ],
+      "assessment": "Analys-/systemmiss: tvåan hade bara 43,1 % enligt sparade odds, hemmasidan 30,8 %. Obesegrad serie och historik övertolkades relativt till osäkerheten; lagens styrka och motståndskvalitet borde skiljas från resultatrad. Norwich vann trots två utvisningar; Wolves missade flera chanser. Det senare var inte förhandsinformation."
+    },
+    {
+      "n": 9,
+      "match": "Southampton–Blackburn",
+      "pick": "1X",
+      "result": "1",
+      "hit": true,
+      "oddsP": [
+        60.2,
+        22.5,
+        17.3
+      ],
+      "coverage": 82.7,
+      "streck": [
+        74,
+        16,
+        10
+      ],
+      "a": [
+        "1"
+      ],
+      "assessment": "Träff. Stark hemmaform och högre oddssannolikhet för ettan; garderingen täckte även X."
+    },
+    {
+      "n": 10,
+      "match": "Wrexham–Queens Park Rangers",
+      "pick": "1X",
+      "result": "1",
+      "hit": true,
+      "oddsP": [
+        40.6,
+        28.8,
+        30.6
+      ],
+      "coverage": 69.4,
+      "streck": [
+        47,
+        29,
+        24
+      ],
+      "a": [
+        "1"
+      ],
+      "assessment": "Träff. Ettan var knappt marknadsfavorit, motiverad gardering men ettan var inte säker."
+    },
+    {
+      "n": 11,
+      "match": "Leyton Orient–Notts County",
+      "pick": "X2",
+      "result": "2",
+      "hit": true,
+      "oddsP": [
+        38.4,
+        28.1,
+        33.6
+      ],
+      "coverage": 61.6,
+      "streck": [
+        48,
+        27,
+        25
+      ],
+      "a": [
+        "X"
+      ],
+      "assessment": "Träff med tvåan, förstahandsrankat X utgick inte; lyckat skydd mot osäkerheten men bevisar inte att rankningen var rätt."
+    },
+    {
+      "n": 12,
+      "match": "Reading–Leicester",
+      "pick": "2",
+      "result": "1",
+      "hit": false,
+      "oddsP": [
+        38.6,
+        25.7,
+        35.7
+      ],
+      "coverage": 35.7,
+      "streck": [
+        41,
+        24,
+        35
+      ],
+      "a": [
+        "2"
+      ],
+      "assessment": "Tydligt internt logikfel: texten säger att marknaden håller tvåan som knappt mest sannolik, men de lagrade oddsen var 2,43 för 1 och 2,63 för 2. Marginalrensat 38,6 % respektive 35,7 %. Skador på bortalaget var kända, men osäkerheten syns inte i en dokumenterad modellprognos. Reading vann en jämn match."
+    },
+    {
+      "n": 13,
+      "match": "Wigan–Peterborough",
+      "pick": "X2",
+      "result": "X",
+      "hit": true,
+      "oddsP": [
+        41.7,
+        26,
+        32.3
+      ],
+      "coverage": 58.3,
+      "streck": [
+        56,
+        28,
+        16
+      ],
+      "a": [
+        "2"
+      ],
+      "assessment": "Träff på X trots att 2 var förstahandsrankad. Kupongen utelämnade största enskilda oddsutfallet (1 på 41,7 %); värdemotiveringen ska inte förväxlas med hög träffsannolikhet."
+    }
+  ],
+  "sources": [
+    "https://stryktipsetresultat.com/resultat/stryktipset-19-december-2026/",
+    "https://polaren.se/resultat/stryktipset/4984",
+    "https://www.reuters.com/sports/soccer/liverpool-edge-tottenham-thanks-gakpo-double-2026-12-19/",
+    "https://www.skysports.com/football/bournemouth-vs-coventry-city/report/559595",
+    "https://www.wolves.co.uk/news/mens-first-team/report-norwich-3-1-wolves/",
+    "https://www.skysports.com/football/norwich-city-vs-wolverhampton-wanderers/report/560756",
+    "https://www.skysports.com/football/reading-vs-leicester/report/561837"
+  ]
+}
