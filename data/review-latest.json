@@ -1,0 +1,23 @@
+{
+  "title": "Stryktipset vecka 51 – rättning 19 december 2026",
+  "round": {
+    "date": "2026-12-19",
+    "week": 51,
+    "id": 4984
+  },
+  "summary": "Slutkupongen 14:00: 9 rätt som bäst av 13, 4 fel (match 1, 4, 8, 12). 256 fiktiva rader, 0 kr i beräknad utdelning (inga rader med minst 10 rätt). Målet 13 rätt uppnåddes inte; systemet utvärderas utan att anta att spel faktiskt lämnats. Huvudmissar: överprioriterat streckvärde i Liverpool, hög osäkerhet i Wolves/Leicester-spikarna och intern motsägelse i Reading–Leicester. Bournemouths sena poängtapp var ett sannolikt men mindre vanligt alternativutfall.",
+  "lessons": [
+    "Skilj sannolikhet från streckvärde och redovisa båda före spelstopp. Förstahandsrankning och motivering ska stämma med underlaget; vid avvikelse från odds, ange verifierad anledning och dokumentera en egen 1/X/2-prognos.",
+    "Granska osäkra spikar och fördelning av garderingar i fiktiva tester med oförändrat budgettak 256 kr; jämför med en fast referens baserad på marginalrensade odds. Gårdagens svaga spikar var Wolves (43,1 %) och Leicester (35,7 %). Ingen höjd insats efter missar.",
+    "Testa form, motståndskvalitet, hemma/borta, skador, återhämtning och H2H över många omgångar med sparade förhandsdata. Följ kalibrering och träffsäkerhet; ändra inte vikter enbart på grund av en enstaka match eller ett sent mål."
+  ],
+  "maximum_correct": 9,
+  "misses": [
+    1,
+    4,
+    8,
+    12
+  ],
+  "forecast_commit": "488e38d27bbf1e02bc3bcbd68c18f305f50b02a9",
+  "archive": "data/reviews/2026-12-19.json"
+}
