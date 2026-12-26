@@ -18,6 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify coupon date in Stockholm
+        if: github.event_name != 'workflow_dispatch'
+        run: |
+          node -e "const c=require('./data/current.json'); const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm'}).format(new Date()); if(c.round?.date!==today){console.error('Kupongen gäller inte dagens datum; inget utskick.'); process.exit(1)}"
       - name: Verify that the weekly analysis is ready
         if: github.event_name != 'workflow_dispatch'
         run: node scripts/validate-analysis.mjs
