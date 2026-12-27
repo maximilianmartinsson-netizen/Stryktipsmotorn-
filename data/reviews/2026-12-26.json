@@ -1,0 +1,163 @@
+{
+  "title": "Stryktipset vecka 52 – facit och saknad förhandskupong",
+  "round": {
+    "date": "2026-12-26",
+    "week": 52,
+    "id": 4985
+  },
+  "status": "ofullständig – förhandskupong saknas",
+  "summary": "Omgång 4985: fastställd rad 2X221X221X2XX. Ingen förhandskupong för 26 december hittades på huvudgrenen före spelstopp; därför saknas val, beräknat antal rätt och underlag för att granska analysen eller jämföra system. Det är en dokumentationsbrist, inte ett uppmätt spelresultat.",
+  "lessons": [
+    "Spara och tidsstämpla hela förhandskupongen, inklusive analys, val, odds och streck, före spelstopp; saknas den kan omgången inte rättas som ett system.",
+    "Behåll referensmetoden och budgettaket 256 kr för framtida fiktiva tester; ändra inga modellvikter på grundval av en omgång utan sparad prognos.",
+    "Spara en egen 1/X/2-prognos för varje match samt marginalrensade odds; utvärdera kalibrering och jämförelsen först med giltiga förhandsdata över flera omgångar."
+  ],
+  "forecast_commit": null,
+  "forecast_search": "Huvudgrenen: data/current.json senast ändrad 19 december; inga andra filer för aktuell kupong i data-katalogen. Endast main fanns vid kontroll. Ingen rekonstruktion i efterhand.",
+  "result": "2X221X221X2XX",
+  "system_rows": null,
+  "maximum_correct": null,
+  "hypothetical_payout_sek": null,
+  "benchmark": null,
+  "calibration": null,
+  "comparison_status": "Kan inte bedömas: inga sparade val, odds, streck eller egna sannolikheter för omgången.",
+  "hypothesis": "Krav på tidsstämplad förhandsfil och datumkontroll kan förebygga luckor; effekten är ännu inte mätt.",
+  "matches": [
+    {
+      "number": 1,
+      "home": "Newcastle",
+      "away": "Manchester City",
+      "score": "1–2",
+      "result": "2",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 2,
+      "home": "Hull",
+      "away": "Liverpool",
+      "score": "1–1",
+      "result": "X",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 3,
+      "home": "Everton",
+      "away": "Sunderland",
+      "score": "0–2",
+      "result": "2",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 4,
+      "home": "Fulham",
+      "away": "Brighton",
+      "score": "0–4",
+      "result": "2",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 5,
+      "home": "Tottenham",
+      "away": "Bournemouth",
+      "score": "1–0",
+      "result": "1",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 6,
+      "home": "Ipswich",
+      "away": "Brentford",
+      "score": "0–0",
+      "result": "X",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 7,
+      "home": "Blackburn",
+      "away": "Birmingham",
+      "score": "0–2",
+      "result": "2",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 8,
+      "home": "Cardiff",
+      "away": "Millwall",
+      "score": "0–1",
+      "result": "2",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 9,
+      "home": "Charlton",
+      "away": "Southampton",
+      "score": "2–1",
+      "result": "1",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 10,
+      "home": "Lincoln",
+      "away": "West Bromwich",
+      "score": "0–0",
+      "result": "X",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 11,
+      "home": "Stoke",
+      "away": "Wrexham",
+      "score": "1–2",
+      "result": "2",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 12,
+      "home": "Preston",
+      "away": "Derby",
+      "score": "1–1",
+      "result": "X",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    },
+    {
+      "number": 13,
+      "home": "West Ham",
+      "away": "Norwich",
+      "score": "1–1",
+      "result": "X",
+      "pick": null,
+      "hit": null,
+      "assessment": "Ej utvärderbar: sparad förhandsanalys och valt tecken saknas."
+    }
+  ],
+  "sources": [
+    "https://om.svenskaspel.se/nyheter-sport-casino/boxing-day-gav-sex-miljonvinster-stryktipset-avslutade-aret-med-nytt-rekord/",
+    "https://tipsstatistik.se/stryktipset/resultat"
+  ],
+  "previous_review": "data/reviews/2026-12-19.json",
+  "actual_bet_confirmed": false
+}
